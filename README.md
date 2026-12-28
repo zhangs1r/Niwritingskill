@@ -56,10 +56,18 @@ Ni Writing 有两种读法。自己改稿时，可以把它当作一本按问题
 git clone https://github.com/zhangs1r/Niwritingskill.git ~/.agents/skills/ni-writing
 ```
 
-按客户端要求重新加载技能或开启新会话，检查能否找到 `ni-writing`。已有旧版本且用 Git 安装的同学，可在本地没有待保存改动时执行：
+按客户端要求重新加载技能或开启新会话，检查能否找到 `ni-writing`。
+
+### 每次使用前自动检查更新
+
+用上面的 Git 命令安装后，只要助手能运行 Git、联网并写入技能目录，[主 Skill](SKILL.md) 就会要求它在每次新任务开始时先检查官方仓库的 `main` 分支。有新提交时先快进更新，再重新读取写作规则和所需手册。检查只针对技能目录，不会拉取或上传你的论文。
+
+如果你在改手册、使用其他分支或暂时无法联网，助手会提示未同步，保留本地内容继续工作。ZIP、文件上传或不保留 Git 信息的安装方式需要手动更新。
+
+**已经安装旧版的同学**：旧版没有这条规则。若按上方路径克隆且当前在干净的 `main` 分支，请先手动更新一次，再重新加载技能：
 
 ```bash
-git -C ~/.agents/skills/ni-writing pull --ff-only
+git -C ~/.agents/skills/ni-writing pull --ff-only origin main
 ```
 
 这套手册本身不需要额外服务。助手能看到哪些附件、是否能自动加载技能，取决于你使用的客户端。**使用 Skill 不需要把论文上传到这个公开仓库。**
